@@ -4,6 +4,11 @@
   "plugins": ["@nx"],
   "overrides": [
     {
+      "files": "*.json",
+      "parser": "jsonc-eslint-parser",
+      "rules": {}
+    },
+    {
       "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
       "rules": {
         "@nx/enforce-module-boundaries": [
@@ -13,8 +18,10 @@
             "allow": [],
             "depConstraints": [
               {
-                "sourceTag": "*",
-                "onlyDependOnLibsWithTags": ["*"]
+                //no importing to non-allowed domains
+                // wildcard ["*"] meant we could import from whichever domain.
+                "sourceTag": "domain:finance",
+                "onlyDependOnLibsWithTags": ["domain:finance"]
               }
             ]
           }
