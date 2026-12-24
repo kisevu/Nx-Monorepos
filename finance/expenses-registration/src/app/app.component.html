@@ -2,5 +2,7 @@
 
 <h3>Common Component!</h3>
 
-
+@if (loading()) {
+  <p>Loading...</p>
+}
 <router-outlet name="sidebar"></router-outlet>

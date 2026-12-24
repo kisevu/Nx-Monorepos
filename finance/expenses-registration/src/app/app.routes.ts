@@ -1,6 +1,10 @@
 import { Route } from '@angular/router';
 import { ExpensesOverviewPageComponent } from './pages/expenses-overview-page.component';
 import { PlayListComponent } from './pages/list/PlayList/PlayList.component';
+import { NotFoundComponent } from './pages/error/NotFound.component';
+import { UserComponent } from './pages/users/User.component';
+import { userResolver, usersResolver } from './resolvers/user.resolver';
+import { UserDetailComponent } from './pages/users/details/user-detail.component';
 
 export const appRoutes: Route[] = [
   {
@@ -53,4 +57,30 @@ export const appRoutes: Route[] = [
 
   //In template here is the syntax
   //[routerLink] = "['path', { outlets: { sidebar: 'path'}}]"
+
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: '/expenses-overview'
+  },
+
+   {
+    path: 'users',
+    component: UserComponent,
+    resolve: usersResolver
+  },
+
+  {
+    path: 'users/:id',
+    component: UserDetailComponent,
+    resolve: {user: userResolver}
+  },
+
+  //Fallback routes
+  {
+    path: '**',
+    component: NotFoundComponent,
+    title: 'Route Not Found'
+  },
+
 ];
