@@ -8,7 +8,16 @@ export const appRoutes: Route[] = [
     component: ExpensesOverviewPageComponent,
     title: 'Expenses Overview Page',
   },
-
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/dummy/admin/admin.component'),
+    loadChildren: () =>
+      import('./pages/dummy/admin/admin.routes').then(
+        (module) => module.adminRoutes
+      ),
+    title: 'Admin Dashboard',
+  },
   // Below are lazy loading routes
   {
     path: 'expenses-approval',
