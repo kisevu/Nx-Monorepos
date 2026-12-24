@@ -1,5 +1,6 @@
 import { Route } from '@angular/router';
 import { ExpensesOverviewPageComponent } from './pages/expenses-overview-page.component';
+import { PlayListComponent } from './pages/list/PlayList/PlayList.component';
 
 export const appRoutes: Route[] = [
   {
@@ -18,7 +19,7 @@ export const appRoutes: Route[] = [
     title: 'Expenses Approval Page',
   },
 
-  // With this lazay loaded route it requires that the component is exported with default
+  // With this lazy loaded route it requires that the component is exported with default
   {
     path: 'playground',
     loadComponent: () => import('./pages/dummy/playground.component'),
@@ -31,9 +32,16 @@ export const appRoutes: Route[] = [
   //Auxiliary routes can be as many as you'd prefer but with different names,and they behave like primary routes
   //Used for sidebars, modals, chat panels, help content, and shopping carts
 
-  // {
-  //   path: 'playlist',
-  //   component: PlayListComponent,
-  //   outlet: 'playlist'
-  // },
+  {
+    path: 'playlist',
+    component: PlayListComponent,
+    outlet: 'sidebar'
+  },
+
+  // http://localhost:4200/(sidebar:playlist)
+  // routing auxiliary routes inside your Typescript file is as shown below
+  // this.router.navigate(['path',{outlets: {sidebar: 'path'}}]);
+
+  //In template here is the syntax
+  //[routerLink] = "['path', { outlets: { sidebar: 'path'}}]"
 ];
