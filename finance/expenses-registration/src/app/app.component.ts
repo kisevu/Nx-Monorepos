@@ -25,8 +25,12 @@ export class AppComponent {
 
   navItems: NavbarItem[] =
   [
-      { label: 'home', route: '/' },
-      {label: 'expenses approval', route: '/expenses-approval'}
+      { label: 'Overview', route: '/expenses-overview', exact: true },
+      { label: 'Approval', route: '/expenses-approval' },
+      { label: 'Playground', route: '/playground' },
+      { label: 'Admin', route: '/admin' },
+      { label: 'Users', route: '/users' },
+      { label: 'Playlist', route: '/(sidebar:playlist)' },
   ];
 
 

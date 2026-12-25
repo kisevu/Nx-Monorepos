@@ -2,13 +2,12 @@
   <a class="brand" routerLink="/expenses-overview">Expenses</a>
 
   <div class="links">
-    <a routerLink="/expenses-overview" routerLinkActive="active"
-       [routerLinkActiveOptions]="{ exact: true }">Overview</a>
-    <a routerLink="/expenses-approval" routerLinkActive="active">Approval</a>
-    <a routerLink="/playground" routerLinkActive="active">Playground</a>
-    <a routerLink="/admin" routerLinkActive="active">Admin</a>
-    <a routerLink="/users" routerLinkActive="active">Users</a>
-    <a [routerLink]="[{ outlets: { sidebar: ['playlist'] } }]">Playlist</a>
+    <a *ngFor="let item of navbarItems"
+       [routerLink]="item.route"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: item.exact ?? false }">
+      {{ item.label }}
+    </a>
   </div>
 </nav>
 

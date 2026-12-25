@@ -11,16 +11,25 @@ import { NavbarItem } from './navbar.model';
   styleUrl: './Navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NavbarComponent  implements OnChanges{
+export class NavbarComponent{
+  private _navItems: NavbarItem[] = [];
+  private hasReceivedNavbarItems = false;
 
-  @Input() navbarItems: NavbarItem[] = [];
+  @Input()
+  set navbarItems(value: NavbarItem[] | null | undefined) {
+    const previousValue = this._navItems;
+    this._navItems = value ?? [];
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const change = changes['navbarItems'];
-    if (change) {
-      console.log('Previous value:', change.previousValue);
-      console.log('Current value:', change.currentValue);
-      console.log('First change:', change.firstChange);
-    }
+    console.log('Navbar items changed:', {
+      previousValue: this.hasReceivedNavbarItems ? previousValue : undefined,
+      currentValue: this._navItems,
+      firstChange: !this.hasReceivedNavbarItems,
+    });
+
+    this.hasReceivedNavbarItems = true;
+  }
+
+  get navbarItems(): NavbarItem[] {
+    return this._navItems;
   }
 }
