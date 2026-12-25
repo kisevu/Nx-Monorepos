@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavbarItem } from './navbar.model';
 
@@ -31,5 +31,11 @@ export class NavbarComponent{
 
   get navbarItems(): NavbarItem[] {
     return this._navItems;
+  }
+
+  @Output() navbarItemSelected = new EventEmitter<NavbarItem>();
+
+  selectItem(item: NavbarItem): void {
+    this.navbarItemSelected.emit(item);
   }
 }

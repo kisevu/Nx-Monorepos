@@ -4,6 +4,7 @@
   <div class="links">
     <a *ngFor="let item of navbarItems"
        [routerLink]="item.route"
+       (click)="selectItem(item)"
        routerLinkActive="active"
        [routerLinkActiveOptions]="{ exact: item.exact ?? false }">
       {{ item.label }}

@@ -1,5 +1,8 @@
 
-<ameda-monorepo-projects-navbar [navbarItems]="navItems"></ameda-monorepo-projects-navbar>
+<ameda-monorepo-projects-navbar
+  [navbarItems]="navItems"
+  (navbarItemSelected)="onNavbarItemSelected($event)">
+</ameda-monorepo-projects-navbar>
 
 <router-outlet></router-outlet>
 

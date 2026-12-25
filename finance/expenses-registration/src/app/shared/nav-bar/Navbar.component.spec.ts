@@ -36,4 +36,12 @@ describe('NavbarComponent', () => {
     expect(links[0].textContent).toContain('Overview');
     expect(links[1].textContent).toContain('Approval');
   });
+
+  it('should emit the selected navbar item', () => {
+    const emitSpy = jest.spyOn(component.navbarItemSelected, 'emit');
+
+    component.selectItem(navItems[0]);
+
+    expect(emitSpy).toHaveBeenCalledWith(navItems[0]);
+  });
 });
