@@ -1,8 +1,13 @@
 
 <ameda-monorepo-projects-navbar
   [navbarItems]="navItems"
+  [(selectedItem)]="selectedNavbarItem"
   (navbarItemSelected)="onNavbarItemSelected($event)">
 </ameda-monorepo-projects-navbar>
+
+<header class="page-heading">
+  <h1>{{ selectedNavbarItem?.label ?? 'Expenses' }}</h1>
+</header>
 
 <router-outlet></router-outlet>
 

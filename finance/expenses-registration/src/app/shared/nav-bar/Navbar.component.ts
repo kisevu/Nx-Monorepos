@@ -33,9 +33,13 @@ export class NavbarComponent{
     return this._navItems;
   }
 
+  @Input() selectedItem: NavbarItem | null = null;
+  @Output() selectedItemChange = new EventEmitter<NavbarItem | null>();
   @Output() navbarItemSelected = new EventEmitter<NavbarItem>();
 
   selectItem(item: NavbarItem): void {
+    this.selectedItem = item;
+    this.selectedItemChange.emit(item);
     this.navbarItemSelected.emit(item);
   }
 }

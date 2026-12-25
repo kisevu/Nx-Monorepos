@@ -44,4 +44,13 @@ describe('NavbarComponent', () => {
 
     expect(emitSpy).toHaveBeenCalledWith(navItems[0]);
   });
+
+  it('should update and emit the selected item for two-way binding', () => {
+    const emitSpy = jest.spyOn(component.selectedItemChange, 'emit');
+
+    component.selectItem(navItems[1]);
+
+    expect(component.selectedItem).toBe(navItems[1]);
+    expect(emitSpy).toHaveBeenCalledWith(navItems[1]);
+  });
 });

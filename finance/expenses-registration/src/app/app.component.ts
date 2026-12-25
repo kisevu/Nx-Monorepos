@@ -33,6 +33,8 @@ export class AppComponent {
       { label: 'Playlist', route: '/(sidebar:playlist)' },
   ];
 
+  selectedNavbarItem: NavbarItem | null = this.navItems[0] ?? null;
+
   onNavbarItemSelected(item: NavbarItem): void {
     console.log('Navbar item selected in AppComponent:', item);
   }
