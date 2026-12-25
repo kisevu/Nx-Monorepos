@@ -50,6 +50,8 @@ export const appRoutes: Route[] = [
     component: PlayListComponent,
     outlet: 'sidebar'
   },
+  
+
 
   // http://localhost:4200/(sidebar:playlist)
   // routing auxiliary routes inside your Typescript file is as shown below

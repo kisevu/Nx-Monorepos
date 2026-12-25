@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="footer-content">
+    <section class="footer-brand" aria-labelledby="footer-brand-name">
+      <a class="brand" routerLink="/expenses-overview" id="footer-brand-name">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Expenses</span>
+      </a>
+      <p>Every expense, clearly tracked from submission through approval.</p>
+    </section>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <h2>Explore</h2>
+      <a routerLink="/expenses-overview">Overview</a>
+      <a routerLink="/expenses-approval">Approvals</a>
+      <a routerLink="/users">Team</a>
+    </nav>
+
+    <section class="footer-help" aria-labelledby="footer-help-heading">
+      <h2 id="footer-help-heading">Need a hand?</h2>
+      <p>For access or expense policy questions, contact your finance administrator.</p>
+      <a class="help-link" routerLink="/admin">Go to administration <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ currentYear }} Expenses. All rights reserved.</p>
+    <a routerLink="/expenses-overview">Expense management workspace</a>
+  </div>
+</footer>

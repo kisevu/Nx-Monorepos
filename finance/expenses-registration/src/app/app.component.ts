@@ -1,9 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterLink, RouterModule } from '@angular/router';
+import { FooterComponent } from './shared/footer/Footer.component';
+import { NavbarComponent } from './shared/nav-bar/Navbar.component';
+import { NavbarItem } from './shared/nav-bar/navbar.model';
 
 @Component({
   standalone: true,
-  imports: [RouterModule, RouterLink],
+  imports: [RouterModule, RouterLink, NavbarComponent, FooterComponent],
   selector: 'ameda-monorepo-projects-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -19,4 +22,12 @@ export class AppComponent {
       if (e instanceof NavigationEnd || e instanceof NavigationCancel || e instanceof NavigationError) this.loading.set(false);
     });
   }
+
+  navItems: NavbarItem[] =
+  [
+      { label: 'home', route: '/' },
+      {label: 'expenses approval', route: '/expenses-approval'}
+  ];
+
+
 }
