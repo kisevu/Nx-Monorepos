@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ViewChild } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterLink, RouterModule } from '@angular/router';
 import { FooterComponent } from './shared/footer/Footer.component';
 import { NavbarComponent } from './shared/nav-bar/Navbar.component';
@@ -15,6 +15,8 @@ export class AppComponent {
   title = 'finance-expenses-registration';
 
   loading = signal(false);
+
+  @ViewChild(NavbarComponent) private navbarComponent!: NavbarComponent;
 
   constructor() {
     inject(Router).events.subscribe(e => {
@@ -37,6 +39,10 @@ export class AppComponent {
 
   onNavbarItemSelected(item: NavbarItem): void {
     console.log('Navbar item selected in AppComponent:', item);
+  }
+
+  showNavbarItems(): void {
+    console.table(this.navbarComponent.navbarItems);
   }
 
 }
