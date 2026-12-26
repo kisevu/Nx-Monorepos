@@ -3,6 +3,8 @@ import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Rout
 import { FooterComponent } from './shared/footer/Footer.component';
 import { NavbarComponent } from './shared/nav-bar/Navbar.component';
 import { NavbarItem } from './shared/nav-bar/navbar.model';
+import { DummyService } from './services/dummy/dummy.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   standalone: true,
@@ -10,8 +12,9 @@ import { NavbarItem } from './shared/nav-bar/navbar.model';
   selector: 'ameda-monorepo-projects-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
+  providers: [DummyService]
 })
-export class AppComponent {
+export class AppComponent{
   title = 'finance-expenses-registration';
 
   loading = signal(false);
@@ -45,5 +48,14 @@ export class AppComponent {
   showNavbarItems(): void {
     console.table(this.navbarComponent.navbarItems);
   }
+
+  name = signal<string | null>(null);
+
+  private result = inject(DummyService).getName()
+    .pipe(takeUntilDestroyed())
+    .subscribe((val) => {
+      this.name.set(val);
+      console.log(`Result from non-root service is ${val}`);
+    })
 
 }
