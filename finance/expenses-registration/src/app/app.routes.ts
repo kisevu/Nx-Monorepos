@@ -50,7 +50,7 @@ export const appRoutes: Route[] = [
     component: PlayListComponent,
     outlet: 'sidebar'
   },
-  
+
 
 
   // http://localhost:4200/(sidebar:playlist)
@@ -69,13 +69,13 @@ export const appRoutes: Route[] = [
    {
     path: 'users',
     component: UserComponent,
-    resolve: usersResolver
+     resolve: { users: usersResolver }
   },
 
   {
     path: 'users/:id',
     component: UserDetailComponent,
-    resolve: {user: userResolver}
+     resolve: { user: userResolver }
   },
 
   //Fallback routes

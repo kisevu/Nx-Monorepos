@@ -1,1 +1,16 @@
-<p>User works!</p>
+<section>
+  <h1>Team members</h1>
+  <p [style]="{'color': 'blue', 'font-weight':'bold'}">The route resolver loads these users before this page opens.</p>
+
+  <ul>
+       @for (user of users; track $index) {
+      <p [style]="{'font-weight':'bold','color':'red'}">{{user.name}}</p>
+      <li>
+        <a [routerLink]="[user.id]">
+          {{user.name}}
+          <span>{{user.role}}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>
