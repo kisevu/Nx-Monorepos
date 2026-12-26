@@ -5,6 +5,9 @@ import { NotFoundComponent } from './pages/error/NotFound.component';
 import { UserComponent } from './pages/users/User.component';
 import { userResolver, usersResolver } from './resolvers/user.resolver';
 import { UserDetailComponent } from './pages/users/details/user-detail.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { dashboardPermissionsResolver, permissionResolver } from './resolvers/dashboard.resolver';
+import { DashboardDetailsComponent } from './pages/dashboard/details/dashboard-details.component';
 
 export const appRoutes: Route[] = [
   {
@@ -50,7 +53,7 @@ export const appRoutes: Route[] = [
     component: PlayListComponent,
     outlet: 'sidebar'
   },
-  
+
 
 
   // http://localhost:4200/(sidebar:playlist)
@@ -69,13 +72,24 @@ export const appRoutes: Route[] = [
    {
     path: 'users',
     component: UserComponent,
-    resolve: usersResolver
+     resolve: { users: usersResolver }
   },
 
   {
     path: 'users/:id',
     component: UserDetailComponent,
-    resolve: {user: userResolver}
+     resolve: { user: userResolver }
+  },
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    data: { caption: 'Dashboard caption' },
+    resolve: { permissions: dashboardPermissionsResolver },
+  },
+  {
+    path: 'dashboard/:id',
+    component: DashboardDetailsComponent,
+    resolve: {permission: permissionResolver}
   },
 
   //Fallback routes

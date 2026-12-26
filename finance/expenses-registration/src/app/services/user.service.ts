@@ -9,8 +9,8 @@ export class UserService {
 
   private readonly users: User [] = [
     { id: 1, name: 'Judith', email: 'judy@gmail.com', role: 'admin' },
-    { id: 1, name: 'Lindoe', email: 'lindoe@gmail.com', role: 'editor' },
-    { id: 1, name: 'Kevin', email: 'kevin@gmail.com', role: 'viewer' }
+    { id: 2, name: 'Lindoe', email: 'lindoe@gmail.com', role: 'editor' },
+    { id: 3, name: 'Kevin', email: 'kevin@gmail.com', role: 'viewer' }
   ];
 
   getUsers(): Observable<User[]> {

@@ -1,0 +1,9 @@
+@if (permission; as singlePermission) {
+  <h1> {{singlePermission.name}}</h1>
+  <dt>Role</dt>
+  <dd>
+    <li>{{singlePermission.role}}</li>
+  </dd>
+
+  <a [routerLink]="['/dashboard']">-> Back to the permissions</a>
+}

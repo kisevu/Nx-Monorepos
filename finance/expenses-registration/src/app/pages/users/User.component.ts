@@ -1,20 +1,15 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { User } from '../../model/user.model';
 
 @Component({
   selector: 'ameda-monorepo-projects-user',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './User.component.html',
   styleUrl: './User.component.scss',
 })
-export class UserComponent implements OnInit{
-  protected readonly route = inject(ActivatedRoute);
-
-  ngOnInit(): void {
-    //we can access the resolved data inside your components using the data
-    // property of the route snapshot
-    this.route.snapshot.data;
-  }
+export class UserComponent {
+  @Input() users: User[] = [];
 }

@@ -1,1 +1,23 @@
-<p>user-detail works!</p>
+<!-- <section *ngIf="user as selectedUser">
+  <h1>{{ selectedUser.name }}</h1>
+  <dl>
+    <dt>Email</dt>
+    <dd>{{ selectedUser.email }}</dd>
+    <dt>Role</dt>
+    <dd>{{ selectedUser.role }}</dd>
+  </dl>
+  <a routerLink="/users">Back to team members</a>
+</section> -->
+
+@if (user; as selectedUser) {
+<section>
+  <h1>{{selectedUser.name}}</h1>
+  <dl>
+    <dt>Email</dt>
+    <dd>{{selectedUser.email}}</dd>
+    <dt>Role</dt>
+    <dd>{{selectedUser.role}}</dd>
+  </dl>
+  <a [routerLink]="['/users']">Back to team members</a>
+</section>
+}

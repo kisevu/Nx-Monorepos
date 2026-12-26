@@ -32,6 +32,7 @@ export class AppComponent {
       { label: 'Playground', route: '/playground' },
       { label: 'Admin', route: '/admin' },
       { label: 'Users', route: '/users' },
+      { label: 'Dashboard', route: '/dashboard' },
       { label: 'Playlist', route: '/(sidebar:playlist)' },
   ];
 

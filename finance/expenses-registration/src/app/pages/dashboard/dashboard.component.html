@@ -1,0 +1,14 @@
+<section>
+  <h1>{{ caption }}</h1>
+  <p [style]="{'color': 'purple','font-weight':'bold'}">Permissions are loaded by the route resolver before this page opens.</p>
+
+  <ul>
+    @for (permission of permissions; track $index) {
+      <li [style]="{'color':'blue'}">{{permission.name}} ({{permission.role}})</li>
+      <a [routerLink]="[permission.id]">
+        {{permission.name}}
+        <span>{{permission.role}}</span>
+      </a>
+    }
+  </ul>
+</section>
