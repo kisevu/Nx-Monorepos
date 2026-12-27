@@ -5,12 +5,13 @@
   (navbarItemSelected)="onNavbarItemSelected($event)">
 </ameda-monorepo-projects-navbar>
 
-<header class="page-heading">
+<header class="page-heading" [class]="appStyles">
   <h1>{{ selectedNavbarItem?.label ?? 'Expenses' }}</h1>
-  <button type="button" (click)="showNavbarItems()">Show menu items in console</button>
+  <button [ngStyle]="{'color':'darkgreen'}" type="button" (click)="showNavbarItems()">Show menu items in console</button>
 </header>
 
 <router-outlet></router-outlet>
+<router-outlet name="sidebar"></router-outlet>
 
 <ameda-monorepo-projects-footer></ameda-monorepo-projects-footer>
 

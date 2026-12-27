@@ -5,10 +5,11 @@ import { NavbarComponent } from './shared/nav-bar/Navbar.component';
 import { NavbarItem } from './shared/nav-bar/navbar.model';
 import { DummyService } from './services/dummy/dummy.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: true,
-  imports: [RouterModule, RouterLink, NavbarComponent, FooterComponent],
+  imports: [RouterModule, RouterLink, NavbarComponent, FooterComponent, CommonModule],
   selector: 'ameda-monorepo-projects-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -16,6 +17,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class AppComponent{
   title = 'finance-expenses-registration';
+
+  appStyles = 'appStyles';
 
   loading = signal(false);
 
@@ -36,7 +39,7 @@ export class AppComponent{
       { label: 'Admin', route: '/admin' },
       { label: 'Users', route: '/users' },
       { label: 'Dashboard', route: '/dashboard' },
-      { label: 'Playlist', route: '/(sidebar:playlist)' },
+      { label: 'Playlist', commands: [{ outlets: { sidebar: ['playlist'] } }] },
   ];
 
   selectedNavbarItem: NavbarItem | null = this.navItems[0] ?? null;

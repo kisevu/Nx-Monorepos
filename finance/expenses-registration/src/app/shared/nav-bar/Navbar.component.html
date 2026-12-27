@@ -3,7 +3,7 @@
 
   <div class="links">
     <a *ngFor="let item of navbarItems"
-       [routerLink]="item.route"
+       [routerLink]="item.commands ?? item.route"
        (click)="selectItem(item)"
        routerLinkActive="active"
        [routerLinkActiveOptions]="{ exact: item.exact ?? false }">
