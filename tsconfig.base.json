@@ -15,6 +15,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@ameda-monorepo-projects/shared/ui/common-directives": [
+        "libs/shared/ui/common-directives/src/index.ts"
+      ],
       "@business-tools/workspace-generators-plugin": [
         "libs/workspace-generators-plugin/src/index.ts"
       ]

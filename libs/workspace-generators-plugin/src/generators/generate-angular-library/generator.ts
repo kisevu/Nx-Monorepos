@@ -5,29 +5,22 @@ import { GenerateAngularLibraryGeneratorSchema } from './schema';
 const TYPES = ['ui', 'data-access', 'feature', 'util'];
 export async function generateAngularLibraryGenerator(
   tree: Tree,
-  options: GenerateAngularLibraryGeneratorSchema,
-  type: string
+  options: GenerateAngularLibraryGeneratorSchema
 ) {
-  /*
-    Our generated libraries will now be buildable, use standalone components, have on-push
-    change detectionn, use SCSS style, have tags, have import path, and have a directory
-    structure configured by default.
+  const types = options.type === 'all' ? TYPES : [options.type];
 
-    Options we want to expose can be found in schema.json and schema.d.ts files.
-   */
-
-  if (options.type === 'all') {
-    for (const type of TYPES) {
-      await generateAngularLibraryGenerator(tree, options, type);
-    }
-  } else {
-    await generateAngularLibraryGenerator(tree, options, options.type);
+  for (const type of types) {
+    await libraryGenerator(tree, {
+      name: options.name,
+      directory: `${options.domain}/${type}`,
+      buildable: true,
+      standalone: true,
+      style: 'scss',
+      linter: 'eslint',
+      unitTestRunner: 'jest',
+      tags: `domain:${options.domain},type:${type}`,
+    });
   }
-
-  const path = `libs/${options.domain}/${options.type}/${options.type}/${options.name}/src`;
-
-  tree.delete(`${path}/lib/${options.name}`);
-  tree.write(`${path}/index.ts`, '');
 }
 
 export default generateAngularLibraryGenerator;
