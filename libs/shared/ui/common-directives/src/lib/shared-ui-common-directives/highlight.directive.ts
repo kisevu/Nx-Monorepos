@@ -1,19 +1,28 @@
-import { Directive, ElementRef, inject, Input, Renderer2 } from '@angular/core';
+import { Directive, HostBinding, HostListener, Input } from '@angular/core';
 
 @Directive({
   selector: '[amedaMonorepoProjectsHighlight]',
   standalone: true,
 })
 export class HighlightDirective {
-  private readonly element = inject(ElementRef<HTMLElement>);
-  private readonly renderer = inject(Renderer2);
+
+  @HostBinding('style.backgroundColor') backgroundColor = 'blue';
+
+  private inputColor = 'blue';
 
   @Input()
   set amedaMonorepoProjectsHighlight(color: string | null | undefined) {
-    this.renderer.setStyle(
-      this.element.nativeElement,
-      'backgroundColor',
-      color || 'blue'
-    );
+    this.inputColor = color || 'blue';
+    this.backgroundColor = this.inputColor;
+  }
+
+  @HostListener('mouseenter')
+  onMouseEnter(): void {
+    this.backgroundColor = 'purple';
+  }
+
+  @HostListener('mouseleave')
+  onMouseLeave(): void {
+    this.backgroundColor = this.inputColor;
   }
 }
