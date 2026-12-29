@@ -13,4 +13,24 @@ import { HighlightDirective } from '@ameda-monorepo-projects/shared/ui/common-di
 // by adding default to this class we can avoid using
 export default class PlaygroundComponent {
   highlightColor = 'lightblue';
+
+
+  //structural Directives
+  // ngIf, ngFor, and ngSwitch
+
+  showValue: boolean = true;
+
+  families: Family[] = [
+    {name: 'Kevin',age: 29,title: 'Father'},
+    {name: 'Judith', age: 28, title: 'Mother'},
+    { name: 'Pers Lindoe', age: 2, title: 'Son'}
+  ];
+
+}
+
+
+export interface Family {
+  name: string;
+  age: Number;
+  title: string
 }

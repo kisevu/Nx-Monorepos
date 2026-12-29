@@ -5,4 +5,19 @@
     The directive uses &#64;HostBinding() to set this element's background
     color from its input.
   </p>
-</div>
+  <!-- structural directive *ngIf -->
+   <p *ngIf="!showValue; else elseBlock">Author: Kevin Ameda Kisevu</p>
+   <ng-template #elseBlock>
+    <div>Author: Pers Lindoe Kisevu</div>
+   </ng-template>
+  </div>
+
+
+
+  @for (family of families; track $index) {
+    <div>
+      <p>{{family.name}}</p>
+      <p>{{family.age}}</p>
+      <p>{{family.title}}</p>
+    </div>
+  }
