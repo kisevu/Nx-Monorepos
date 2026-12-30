@@ -10,6 +10,16 @@
    <ng-template #elseBlock>
     <div>Author: Pers Lindoe Kisevu</div>
    </ng-template>
+   <!-- End of structural Directive logic -->
+
+   <button type="button" (click)="hideCustomMessage = !hideCustomMessage"
+   >
+     {{ hideCustomMessage ? 'Show' : 'Hide' }} custom directive content
+   </button>
+
+   <p *amedaMonorepoProjectsIfFalse="hideCustomMessage">
+    This paragraph is rendered when hideCustomMessage is false.
+   </p>
   </div>
 
 

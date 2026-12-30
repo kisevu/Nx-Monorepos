@@ -1,11 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HighlightDirective } from '@ameda-monorepo-projects/shared/ui/common-directives';
+import {
+  HighlightDirective,
+  IfFalseDirective,
+} from '@ameda-monorepo-projects/shared/ui/common-directives';
 
 @Component({
   selector: 'ameda-monorepo-projects-playground',
   standalone: true,
-  imports: [CommonModule, HighlightDirective],
+  imports: [CommonModule, HighlightDirective, IfFalseDirective],
   templateUrl: './playground.component.html',
   styleUrl: './playground.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +22,7 @@ export default class PlaygroundComponent {
   // ngIf, ngFor, and ngSwitch
 
   showValue: boolean = true;
+  hideCustomMessage = false;
 
   families: Family[] = [
     {name: 'Kevin',age: 29,title: 'Father'},
@@ -27,8 +31,6 @@ export default class PlaygroundComponent {
   ];
 
 }
-
-
 export interface Family {
   name: string;
   age: Number;
