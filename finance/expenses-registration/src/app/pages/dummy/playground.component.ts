@@ -4,11 +4,12 @@ import {
   HighlightDirective,
   IfFalseDirective,
 } from '@ameda-monorepo-projects/shared/ui/common-directives';
+import { DirectiveCompositionComponent } from '../directive-composition/DirectiveComposition.component';
 
 @Component({
   selector: 'ameda-monorepo-projects-playground',
   standalone: true,
-  imports: [CommonModule, HighlightDirective, IfFalseDirective],
+  imports: [CommonModule, HighlightDirective, IfFalseDirective, DirectiveCompositionComponent],
   templateUrl: './playground.component.html',
   styleUrl: './playground.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
