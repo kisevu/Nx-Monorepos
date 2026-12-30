@@ -5,11 +5,20 @@ import {
   IfFalseDirective,
 } from '@ameda-monorepo-projects/shared/ui/common-directives';
 import { DirectiveCompositionComponent } from '../directive-composition/DirectiveComposition.component';
+import { PureItemCountPipe } from '../../../../../../libs/shared/ui/common-directives/src/lib/util/common-pipes/pureItemCount.pipe';
+import { ImpureItemCountPipe } from '../../../../../../libs/shared/ui/common-directives/src/lib/util/common-pipes/impure/impure-item-count.pipe';
 
 @Component({
   selector: 'ameda-monorepo-projects-playground',
   standalone: true,
-  imports: [CommonModule, HighlightDirective, IfFalseDirective, DirectiveCompositionComponent],
+  imports: [
+    CommonModule,
+    HighlightDirective,
+    IfFalseDirective,
+    DirectiveCompositionComponent,
+    PureItemCountPipe,
+    ImpureItemCountPipe
+  ],
   templateUrl: './playground.component.html',
   styleUrl: './playground.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +39,16 @@ export default class PlaygroundComponent {
     {name: 'Judith', age: 28, title: 'Mother'},
     { name: 'Pers Lindoe', age: 2, title: 'Son'}
   ];
+
+  items = ['Food', 'Transport'];
+
+  addItemByMutation(): void {
+    this.items.push('Housing');
+  }
+
+  addItemWithNewArray(): void {
+    this.items = [...this.items, 'Utilities'];
+  }
 
 }
 export interface Family {

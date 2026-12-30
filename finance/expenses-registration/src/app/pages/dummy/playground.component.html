@@ -46,3 +46,19 @@
   >
   I love Lindoe my son
   </ameda-monorepo-projects-directive-composition>
+
+
+  <br/>
+<!-- Displaying values from the two custom pipes  -->
+
+<p>Pure pipe count : {{items | pureItemCount }}</p>
+<p>Impure pipe count: {{items | impureItemCount}}</p>
+
+<button type="button" (click)="addItemByMutation()">
+  Mutate existing array
+</button>
+
+
+<button type="button" (click)="addItemWithNewArray()">
+  Assign a new array
+</button>
