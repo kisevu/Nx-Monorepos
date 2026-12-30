@@ -40,6 +40,7 @@ export class AppComponent{
       { label: 'Users', route: '/users' },
       { label: 'Dashboard', route: '/dashboard' },
       { label: 'Playlist', commands: [{ outlets: { sidebar: ['playlist'] } }] },
+      { label: 'template', route: '/template'}
   ];
 
   selectedNavbarItem: NavbarItem | null = this.navItems[0] ?? null;

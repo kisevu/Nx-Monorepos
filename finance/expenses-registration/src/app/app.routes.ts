@@ -8,6 +8,7 @@ import { UserDetailComponent } from './pages/users/details/user-detail.component
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { dashboardPermissionsResolver, permissionResolver } from './resolvers/dashboard.resolver';
 import { DashboardDetailsComponent } from './pages/dashboard/details/dashboard-details.component';
+import { NgtemplateNgcontainerComponent } from './pages/ngTemplateNgContainer/ngtemplateNgcontainer.component';
 
 export const appRoutes: Route[] = [
   {
@@ -90,6 +91,10 @@ export const appRoutes: Route[] = [
     path: 'dashboard/:id',
     component: DashboardDetailsComponent,
     resolve: {permission: permissionResolver}
+  },
+  {
+    path: 'template',
+    component: NgtemplateNgcontainerComponent
   },
 
   //Fallback routes
