@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="selectable-label"
+  [@selectionState]="animationState"
+  [attr.aria-pressed]="selected"
+  (click)="onSelectionChanged()"
+>
+  {{ labelText }}
+</button>

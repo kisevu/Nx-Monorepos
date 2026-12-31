@@ -7,11 +7,12 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SelectableLabelComponent } from '@ameda-monorepo-projects/shared/ui/common-directives';
 
 @Component({
   selector: 'ameda-monorepo-projects-ngtemplate-ngcontainer',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, SelectableLabelComponent],
   templateUrl: './ngtemplateNgcontainer.component.html',
   styleUrl: './ngtemplateNgcontainer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,4 +52,14 @@ export class NgtemplateNgcontainerComponent implements AfterViewInit {
   /*
   '*amedaMonorepoProjectsIfFalse' instead
   */
+
+
+  /*
+  Angular animations and this acts as a host component for display
+  through two-way data binding on this component's template.
+  */
+
+  isSelected: boolean = false;
+
+
 }
