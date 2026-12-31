@@ -1,0 +1,14 @@
+.kevin-card {
+  display: block;
+  color: white;
+  border: 0;
+  padding: 16px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.kevin-card:focus-visible {
+  outline: 2px solid #17242a;
+  outline-offset: 2px;
+}

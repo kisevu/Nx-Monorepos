@@ -7,12 +7,15 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SelectableLabelComponent } from '@ameda-monorepo-projects/shared/ui/common-directives';
+import {
+  KevinCardComponent,
+  SelectableLabelComponent,
+} from '@ameda-monorepo-projects/shared/ui/common-directives';
 
 @Component({
   selector: 'ameda-monorepo-projects-ngtemplate-ngcontainer',
   standalone: true,
-  imports: [CommonModule, SelectableLabelComponent],
+  imports: [CommonModule, SelectableLabelComponent, KevinCardComponent],
   templateUrl: './ngtemplateNgcontainer.component.html',
   styleUrl: './ngtemplateNgcontainer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,6 +63,6 @@ export class NgtemplateNgcontainerComponent implements AfterViewInit {
   */
 
   isSelected: boolean = false;
-
+  isKevinCardSelected = false;
 
 }

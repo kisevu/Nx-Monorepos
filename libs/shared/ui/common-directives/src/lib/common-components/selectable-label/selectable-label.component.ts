@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy,Component,EventEmitter,Input,Output,} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {animate,state,style,transition,trigger,} from '@angular/animations';
+import { selectionAnimation } from '../../animations/selection.animation';
 
 @Component({
   selector: 'ameda-monorepo-projects-selectable-label',
@@ -9,26 +9,7 @@ import {animate,state,style,transition,trigger,} from '@angular/animations';
   templateUrl: './selectable-label.component.html',
   styleUrl: './selectable-label.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('selectionState', [
-      state('deselected',style({ backgroundColor: '#455b66', transform: 'scale(1)' })),
-      state('selected', style({ backgroundColor: '#1976d2', transform: 'scale(1.05)' })),
-      transition('deselected <=> selected', animate('180ms ease-in-out')),
-      /*
-      <==> is known as the transition expression
-      It is an Angular's bidirectional state transition syntax.
-      It tells Angular to animate in both directions.
-      - deselected <==> selected ( deselected -> selected and selected -> deselected)
-      - selected => deselected ( selected -> deselected).
-      - deselected => selected ( deselected -> selected)
-      - * => deselected (triggers for any transfers to deselected).
-      - * => * (triggers if any state transfer to another).
-      - :enter expression (Applied to an element entering the DOM). (Great when combined with *ngFor, *ngIf)
-      - :leave expression (Applied to elements leaving the DOM). (Great when combined with *ngFor, *ngIf)
-      - :increment expression and :decrement expression (will trigger if the value in HTML is a number)
-      */
-    ]),
-  ],
+  animations: [selectionAnimation()],
 })
 export class SelectableLabelComponent {
   private _selected = false;  //holds the current state of selection.

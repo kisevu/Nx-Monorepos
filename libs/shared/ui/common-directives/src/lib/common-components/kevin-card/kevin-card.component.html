@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="kevin-card"
+  [@cardSelection]="animationState"
+  [attr.aria-pressed]="selected"
+  (click)="toggleSelection()"
+>
+{{labelText}}
+  <!-- <ng-content></ng-content> -->
+</button>
