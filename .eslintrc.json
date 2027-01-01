@@ -21,7 +21,7 @@
                 //no importing to non-allowed domains
                 // wildcard ["*"] meant we could import from whichever domain.
                 "sourceTag": "domain:finance",
-                "onlyDependOnLibsWithTags": ["domain:finance"]
+                "onlyDependOnLibsWithTags": ["domain:finance", "domain:shared"]
               }
             ]
           }

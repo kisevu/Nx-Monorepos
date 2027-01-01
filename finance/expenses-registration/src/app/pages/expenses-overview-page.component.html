@@ -1,1 +1,7 @@
-<p>expenses-overview-page works!</p>
+<div class="bg">
+  <bt-libs-ui-add-expense-form
+  [expenseToAdd]="newExpense"
+  (addExpense)="saveExpense($event)"
+  >
+</bt-libs-ui-add-expense-form>
+</div>

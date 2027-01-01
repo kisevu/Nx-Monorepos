@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HighlightDirective } from '@ameda-monorepo-projects/shared/ui/common-directives';
-import { ToolTipDirective } from '../../../../../../libs/shared/ui/common-directives/src/lib/tool-tip/ToolTip.directive';
+import {
+  HighlightDirective,
+  ToolTipDirective,
+} from '@ameda-monorepo-projects/shared/ui/common-directives';
 
 @Component({
   selector: 'ameda-monorepo-projects-directive-composition',

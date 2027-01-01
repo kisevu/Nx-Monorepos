@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import {
   HighlightDirective,
   IfFalseDirective,
+  PureItemCountPipe,
+  ImpureItemCountPipe,
 } from '@ameda-monorepo-projects/shared/ui/common-directives';
 import { DirectiveCompositionComponent } from '../directive-composition/DirectiveComposition.component';
-import { PureItemCountPipe } from '../../../../../../libs/shared/ui/common-directives/src/lib/util/common-pipes/pureItemCount.pipe';
-import { ImpureItemCountPipe } from '../../../../../../libs/shared/ui/common-directives/src/lib/util/common-pipes/impure/impure-item-count.pipe';
 
 @Component({
   selector: 'ameda-monorepo-projects-playground',
