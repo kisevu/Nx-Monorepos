@@ -4,6 +4,8 @@
     <div class="form-field">
       <label for="description">Description:</label>
       <input type="text" id="description" formControlName="description" required>
+      <span *ngIf="addExpenseForm.touched && addExpenseForm.controls.description.hasError('required')">This field is required</span>
+      <span *ngIf="addExpenseForm.touched && addExpenseForm.controls.description.hasError('maxWordCount')">Description is too long</span>
     </div>
     <fieldset formGroupName="amount">
       <div class="form-field">
