@@ -16,6 +16,9 @@
         Gives access to the state description input like:
         description.valid, description.invalid, description.touched,
         description.value
+        NOTE: We can apply the validation directive to a group of controls as opposed to a single one.
+        When this is done we apply the directive where we have ngModelGroup and all applicable controls are
+        effected.
   -->
   <form #addExpenseForm="ngForm" (ngSubmit)="onSubmit()">
     <div class="form-field">
