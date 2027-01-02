@@ -27,7 +27,13 @@ export class ExpensesRegistrationFormsComponent {
   });
 
    @Input()
-  public set expenseToAdd(value: AddExpenseReactive) {
+   public set expenseToAdd(value: AddExpenseReactive) {
+     // here  we are setting and updating values programmatically:
+     // In reactive forms we make use of the following:
+     /*
+       - setValue: Sets the value. (this.addExpenseForm.controls.description.setValue('New description'))
+       - patchValue: Updates all the values supplied inside the value object.
+     */
     this.addExpenseForm.patchValue(value);
 
     this.addExpenseForm.controls.tags.clear();
