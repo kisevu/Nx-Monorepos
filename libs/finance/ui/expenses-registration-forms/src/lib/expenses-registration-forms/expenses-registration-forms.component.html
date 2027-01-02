@@ -1,62 +1,46 @@
-<!-- Template driven form -->
+<!-- Reactive Forms  -->
 <div class="form-container">
-  <!-- ngFor -> addExpenseForm (Root form: tracks overall form state and values)
-    #addExpenseForm -> This is the created template reference variable
-   - Provides a way to reference the form inside your template
-   - The assignment of the variable tells Angular you want
-     to point to te NgForm directive instance.
-   -
-    [ngModelOptions]="{name:'description', standalone:false}"
-      - Configures ow NgModel behave.
-      - name describes the control bound to NgForm.
-      - standalone false: indicates control should participate
-      in parent NgForm.
-      - #description="ngModel" is another template reference,
-        but with referencing individual NgModel directive.
-        Gives access to the state description input like:
-        description.valid, description.invalid, description.touched,
-        description.value
-        NOTE: We can apply the validation directive to a group of controls as opposed to a single one.
-        When this is done we apply the directive where we have ngModelGroup and all applicable controls are
-        effected.
-  -->
-  <form #addExpenseForm="ngForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="addExpenseForm" (ngSubmit)="onSubmit()">
     <div class="form-field">
       <label for="description">Description:</label>
-      <!--  -->
-      <input
-      required
-      [amedaMonorepoProjectsMaxWordCount]="3"
-      [(ngModel)]="expenseToAdd.description"
-      [ngModelOptions]="{name: 'description', standalone: false}"
-       #description="ngModel"
-       type="text" id="description">
-      <span *ngIf="addExpenseForm.touched && description.hasError('required')">This field is required</span>
-      <span *ngIf="addExpenseForm.touched && description.hasError('amedaMonorepoProjectsMaxWordCount')">
-        You can use up to {{description.getError('amedaMonorepoProjectsMaxWordCount').max}} words; you used
-        {{description.getError('amedaMonorepoProjectsMaxWordCount').count}}.
-      </span>
+      <input type="text" id="description" formControlName="description" required>
     </div>
-    <fieldset ngModelGroup="amount">
+    <fieldset formGroupName="amount">
       <div class="form-field">
         <label for="amountExclVat">Amount excl. VAT:</label>
-        <input required [(ngModel)]="expenseToAdd.amountExclVat" #amountExclVat="ngModel" type="number"
-          id="amountExclVat" name="amountExclVat">
-        <span *ngIf="addExpenseForm.touched && amountExclVat.hasError('required')">This field is required</span>
+        <input type="number" id="amountExclVat" formControlName="amountExclVat" required>
       </div>
       <div class="form-field">
         <label for="vatPercentage">VAT percentage:</label>
-        <input required [max]="100" [(ngModel)]="expenseToAdd.vatPercentage" #vatPercentage="ngModel" type="number"
-          id="vatPercentage" name="vatPercentage">
-        <span *ngIf="addExpenseForm.touched && vatPercentage.hasError('required')">This field is required</span>
-        <span *ngIf="addExpenseForm.touched && vatPercentage.hasError('max')">The max percentage allowed is 100</span>
+        <input type="number" id="vatPercentage" formControlName="vatPercentage" max="100" required>
       </div>
     </fieldset>
     <div class="form-field">
       <label for="date">Date:</label>
-      <input required [(ngModel)]="expenseToAdd.date" #date="ngModel" type="date" id="date" name="date">
-      <span *ngIf="addExpenseForm.touched && date.hasError('required')">This field is required</span>
+      <input type="date" id="date" formControlName="date" required>
     </div>
-    <button [disabled]="addExpenseForm.invalid" type="submit">Submit</button>
+    <fieldset formArrayName="tags">
+      @for (item of addExpenseForm.controls.tags.controls; track $index) {
+        <div class="form-field">
+          <label for="tag-{{$index}}">Tag:</label>
+          <div class="tag-field">
+            <input [formControlName]="$index" type="text" id="tag-{{$index}}">
+            <div>
+              @if ($index > 0) {
+                <button type="button" (click)="removeTag($index)">-</button>
+              }
+              <button type="button" (click)="addTag()">+</button>
+            </div>
+          </div>
+        </div>
+      }
+    </fieldset>
+    <button type="submit" [disabled]="addExpenseForm.invalid">Submit</button>
   </form>
+</div>
+
+
+<div>
+  <p>Display the changing values temporarily</p>
+  <div>{{ addExpenseForm.value | json}}</div>
 </div>

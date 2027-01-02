@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ExpensesRegistrationFormsComponent } from '@ameda-monorepo-projects/finance/ui/expenses-registration-forms';
-import { AddExpense } from 'libs/finance/ui/expenses-registration-forms/src/lib/expenses-registration-forms/add-expense.interface';
+import { AddExpenseReactive } from '@ameda-monorepo-projects/finance/ui/expenses-registration-forms';
 
 @Component({
   selector: 'ameda-monorepo-projects-expenses-overview-page',
@@ -13,15 +13,18 @@ import { AddExpense } from 'libs/finance/ui/expenses-registration-forms/src/lib/
 })
 export class ExpensesOverviewPageComponent {
 
-  newExpense: AddExpense = {
+  newExpense: AddExpenseReactive = {
     description: '',
-    amountExclVat: null,
-    vatPercentage: null,
+    amount: {
+      amountExclVat: null,
+      vatPercentage: null,
+    },
     date: null,
+    tags: [],
   };
 
 
-  saveExpense(expense: AddExpense): void {
+  saveExpense(expense: AddExpenseReactive): void {
     console.log(`Form data has been submitted.`);
   }
 }

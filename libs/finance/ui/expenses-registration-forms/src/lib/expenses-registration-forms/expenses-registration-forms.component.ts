@@ -1,39 +1,58 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, NgForm } from '@angular/forms';
-import { AddExpense } from './add-expense.interface';
-import { MaxWordCountDirective } from '@ameda-monorepo-projects/form-validators';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { maxWordCountValidator } from '@ameda-monorepo-projects/form-validators';
+import { AddExpenseReactive } from './add-expense.interface';
+import { CommonModule, JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'bt-libs-ui-add-expense-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, MaxWordCountDirective],
+  imports: [ReactiveFormsModule, JsonPipe, CommonModule],
   templateUrl: './expenses-registration-forms.component.html',
-  styleUrl: './expenses-registration-forms.component.scss',
+  styleUrls: ['./expenses-registration-forms.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ExpensesRegistrationFormsComponent {
 
-  // Template driven form:
-  @ViewChild('addExpenseForm') form!: NgForm;
- /*
-  [(ngModel)] bindings connect each input to expenseToAdd here.
-  @Input() expenseToAdd : parent  -> form (supplying starting values to the form)
- */
-  @Input() expenseToAdd: AddExpense = {
-    description: '',
-    amountExclVat: null,
-    vatPercentage: null,
-    date: null
+  addExpenseForm = new FormGroup({
+    description: new FormControl('', [Validators.required, maxWordCountValidator(3)]),
+    amount: new FormGroup({
+      amountExclVat: new FormControl<number | null>(null, [Validators.required]),
+      vatPercentage: new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+    }),
+    date: new FormControl('', [Validators.required]),
+    tags: new FormArray([
+      new FormControl('', { nonNullable: true }),
+    ])
+  });
+
+   @Input()
+  public set expenseToAdd(value: AddExpenseReactive) {
+    this.addExpenseForm.patchValue(value);
+
+    this.addExpenseForm.controls.tags.clear();
+    if (value.tags?.length) {
+      value.tags.forEach(tag => {
+        this.addExpenseForm.controls.tags.push(new FormControl(tag, { nonNullable: true }));
+      });
+    } else {
+      this.addExpenseForm.controls.tags.push(new FormControl('', { nonNullable: true }));
+    }
   }
 
-  /*
-  @Output() addExpense: form -> parent, (sending submitted expense back)
-  */
-  @Output() addExpense = new EventEmitter<AddExpense>();
+  @Output() addExpense = new EventEmitter<AddExpenseReactive>();
+
+  addTag() {
+    this.addExpenseForm.controls.tags.insert(0, new FormControl('', { nonNullable: true }));
+  }
+
+  removeTag(index: number) {
+    this.addExpenseForm.controls.tags.removeAt(index);
+  }
 
   onSubmit() {
-    this.addExpense.emit(structuredClone(this.expenseToAdd));
-    this.form.reset();
+    this.addExpense.emit(structuredClone(this.addExpenseForm.value));
+    this.addExpenseForm.reset();
   }
 
 }
