@@ -18,6 +18,9 @@
       "@ameda-monorepo-projects/finance/ui/expenses-registration-forms": [
         "libs/finance/ui/expenses-registration-forms/src/index.ts"
       ],
+      "@ameda-monorepo-projects/form-validators": [
+        "libs/shared/util/form-validators/src/index.ts"
+      ],
       "@ameda-monorepo-projects/shared/ui/common-directives": [
         "libs/shared/ui/common-directives/src/index.ts"
       ],

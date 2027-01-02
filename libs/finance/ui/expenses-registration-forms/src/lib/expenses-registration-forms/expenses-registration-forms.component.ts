@@ -2,11 +2,12 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AddExpense } from './add-expense.interface';
+import { MaxWordCountDirective } from '@ameda-monorepo-projects/form-validators';
 
 @Component({
   selector: 'bt-libs-ui-add-expense-form',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule, MaxWordCountDirective],
   templateUrl: './expenses-registration-forms.component.html',
   styleUrl: './expenses-registration-forms.component.scss',
 })
